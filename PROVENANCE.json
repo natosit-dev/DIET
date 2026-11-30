@@ -1,0 +1,484 @@
+{
+  "schema": "diet-publication-provenance-v1",
+  "status": "private candidate; owner acceptance and publication pending",
+  "original_integrated_revision": "57cded67b7f49a5565cef076addea0d8cddf64e0",
+  "archive_transfer_revision": "8d5062c05e02d17839607b11ce47c453b92d65f7",
+  "original_revision_comparison": "Nine documentation-only changes; no intervening runtime, test, configuration or deployment changes",
+  "transfer_commit": "915038cb2d53ac25dbb4fc2bb8f834cd124a6b9e",
+  "portability_commit": "0639ceddbfeba5d5b84792df87d527c8b943c0c9",
+  "documentation_commit": "ac0d796a14b648f2abdea74f31050550b6232443",
+  "hash_method": "Git blob and mode equality checked across both repositories; SHA-256 computed over connector-returned UTF-8 source bytes; independently rehash fresh clone before release",
+  "unchanged_files": [
+    {
+      "path": ".github/workflows/isolated-clinical.yml",
+      "git_blob": "9b6d2cf4d1e8c1d495f32e3748ec6c0ef663048e",
+      "mode": "100644",
+      "sha256": "14093291639710eac98abaffba4995197f2991835a0b212b096e68932a27a5ba"
+    },
+    {
+      "path": ".github/workflows/local-unit-tests.yml",
+      "git_blob": "cf47f68e2173263beec72bed6a68cf55f6e8552f",
+      "mode": "100644",
+      "sha256": "d978b1d437c8ff01963a2940137d8f8c6b4052613149e775c96202f1f4e4322d"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "git_blob": "bf0548544566d35b876240e1e68666aa22443456",
+      "mode": "100644",
+      "sha256": "25874def1449e82792de997ed47e314194b3ced8a09b615b69758331bf10e767"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "mode": "100644",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "config/isolated-spring.json",
+      "git_blob": "79fdb6a712ae1abfc7415401876158fc2d2965c5",
+      "mode": "100644",
+      "sha256": "2c9c825e383cf590c71de428890d18b74b595cbccba0222d9c8187a0cd00e00d"
+    },
+    {
+      "path": "config/operator-commands.json",
+      "git_blob": "5c66db66c40d7e9cdd8e4bf4439a49463a3a126c",
+      "mode": "100644",
+      "sha256": "9659c460f1e56fb8d1ba3a813dfd02b23d127fa926721a2a3dfbf89a7d8ba6ae"
+    },
+    {
+      "path": "config/peer-experiment.json",
+      "git_blob": "18fb0d87871ea1bca6cf4e48e110dfa7614e316c",
+      "mode": "100644",
+      "sha256": "023bfe366e24b982a310be2718e84d35a5a5dc8524dead06a562d1dd7cf559d2"
+    },
+    {
+      "path": "config/reference-stack.json",
+      "git_blob": "e3198337439abbd4cd595f55365f1b014a6c055d",
+      "mode": "100644",
+      "sha256": "606a86df4032f0e3313706b513a067d35bbc24895a2f8dd09077f97d40c161cf"
+    },
+    {
+      "path": "deploy/isolated/Caddyfile",
+      "git_blob": "deabfd131a7f6207ec2dd8dee4de0e2d182f47ba",
+      "mode": "100644",
+      "sha256": "ccd7819bc50ed653ede6f53b10e31d7ec70137b141689fcb56bada1f3d481768"
+    },
+    {
+      "path": "deploy/isolated/diagnostics/Dockerfile",
+      "git_blob": "93646725fc58f641d230bfee1a94e00d0f981713",
+      "mode": "100644",
+      "sha256": "d1bb77f26e1c431671851f0669ca4d81965747c95061120749176b1de9049624"
+    },
+    {
+      "path": "deploy/isolated/docker-compose.ig-override.yml",
+      "git_blob": "329fb391b465baa44abdb11431481ff757d6461e",
+      "mode": "100644",
+      "sha256": "a4126305c69f673ece64896fc07b420ca04fc3ff50da45ab1f8cc22ca287f2b0"
+    },
+    {
+      "path": "deploy/isolated/docker-compose.isolated.yml",
+      "git_blob": "35c834248366b2a6bce59c8da73e2dc33700fb4b",
+      "mode": "100644",
+      "sha256": "13df710417324c87b273bd3ddf6d4c264111caf3dabd02b13b5774ab8371d349"
+    },
+    {
+      "path": "deploy/peer/Dockerfile",
+      "git_blob": "e056ac1b02872d4c6348bb9463e815d7ffc871a8",
+      "mode": "100644",
+      "sha256": "dbc5581f26297dde048fd5c32e99ba08ebb20b6ff31d6142c3f85596d9d8fe83"
+    },
+    {
+      "path": "deploy/peer/requirements.txt",
+      "git_blob": "1cea47bd94b3415be8893a0494504245a47cc904",
+      "mode": "100644",
+      "sha256": "dd2438397ee9602802140c03db81340c2029c9c3cde81bf17f7432955a39db81"
+    },
+    {
+      "path": "docs/evidence/P-027-dependency-inventory.csv",
+      "git_blob": "1b067d9cf86c71c7c4529c3da937d76fe3e94dc2",
+      "mode": "100644",
+      "sha256": "585423d201a5158fe493b53d0f8d869e5ba6610be4acbdc598c77115de09f90e"
+    },
+    {
+      "path": "scripts/bootstrap.sh",
+      "git_blob": "b129a1b413fb17fb2ac769a608da8b5158674a9b",
+      "mode": "100755",
+      "sha256": "c486308ce6671045c031dfa2d9218b85459467b814a24952429358389941082e"
+    },
+    {
+      "path": "scripts/clinical-config.py",
+      "git_blob": "8835d6ed256b1314b3286fa91d761f5908d9154f",
+      "mode": "100644",
+      "sha256": "2a190a6ae01372c04f6cffc626a64c241a2675d8fe55e5b04be17332081cd732"
+    },
+    {
+      "path": "scripts/collect-evidence.sh",
+      "git_blob": "61882f351b7a6621cabcfd401bd6bbae16fe211a",
+      "mode": "100755",
+      "sha256": "71ae641eb2dc0e0b277738e23d96b307c403ac90625d91bad0e083095a952f8a"
+    },
+    {
+      "path": "scripts/run-authenticated.sh",
+      "git_blob": "b8ef599234acc45a817219cc4ae936f1eae517e2",
+      "mode": "100755",
+      "sha256": "2a62203674a844fb18d15514966e03924b0e49708c5236b3c8901605dd625f05"
+    },
+    {
+      "path": "scripts/test-ledger.sh",
+      "git_blob": "66c07c1f81eef9eddb09aec493c629ccaa0839dd",
+      "mode": "100755",
+      "sha256": "593ea83a5ebb69724954880765f25836eee39d677742c02aeee94e32be457d91"
+    },
+    {
+      "path": "scripts/test-peer.sh",
+      "git_blob": "a48ac747449a366e0661120b84e2ee28a72f402d",
+      "mode": "100755",
+      "sha256": "bdee53376dfcfec47766b5aa6acc85cce628f2ce9459a28120de8f1b0d5b8f24"
+    },
+    {
+      "path": "scripts/verify-receipts.sh",
+      "git_blob": "6c50ff9c9f2b5f3f7975e4173b09891b8243ed9e",
+      "mode": "100644",
+      "sha256": "871320fe15228d6332511cecfe10c3cb81aa897159c452079aaabdef50932e32"
+    },
+    {
+      "path": "src/diet_ledger/__init__.py",
+      "git_blob": "705d57f4729d5ec39a2442d6dff355f3b85ca8bd",
+      "mode": "100644",
+      "sha256": "d24ba2c5654a9323255380c1ae2a2e42b3a7c5c42e3b7cb2a0b1a2f5a803e834"
+    },
+    {
+      "path": "src/diet_ledger/ledger.py",
+      "git_blob": "49146b6997ff17800b72fec0fd5c19d4bd52015c",
+      "mode": "100644",
+      "sha256": "94a077f405e6bfb211173cb118f359d3d3b3efc7582ae1ef18d855d828e53294"
+    },
+    {
+      "path": "src/diet_peer/__init__.py",
+      "git_blob": "2a283cb642409da366f24208d32e62b42c5d2b33",
+      "mode": "100644",
+      "sha256": "bbf59c36fcc0dc581424aba57ab36222ea3296caa2b864875d8b4c3e3109c3be"
+    },
+    {
+      "path": "src/diet_peer/__main__.py",
+      "git_blob": "595760e68a378323a769c9b5ed1fadb8d6774a9d",
+      "mode": "100644",
+      "sha256": "5599de39f8ccd8c579f21502625e35b243ad29a920ed9297047db072b6ff94dc"
+    },
+    {
+      "path": "src/diet_peer/export.py",
+      "git_blob": "eaf534bc9ab32caa8efd6ffc25ba1e9e26eb645f",
+      "mode": "100644",
+      "sha256": "75764101dd260f32a077b436f6498fcf90de47be718484d6f17182493839b478"
+    },
+    {
+      "path": "src/diet_peer/peer.py",
+      "git_blob": "a47cb833cbd3421dba7fab4e8a926437abebfd8b",
+      "mode": "100644",
+      "sha256": "4798d1c516a148dd3745ed3bc4ae9d9e5291386fa83c2a2e1b2045ce345313b7"
+    },
+    {
+      "path": "src/diet_peer/provision.py",
+      "git_blob": "0187f16da40f53fd409f417480d651cd171427e4",
+      "mode": "100644",
+      "sha256": "7235b64504e8a36dc318a24b5ace767fbeb5ace1c9a6afbe095e77df19fbc95d"
+    },
+    {
+      "path": "src/diet_verify/requirements.txt",
+      "git_blob": "4b26dfd9b66c10139cd6d06a66411a4f69c7569a",
+      "mode": "100644",
+      "sha256": "1ac03ee09d409343f5ddc98b510292ef8994c3b8cf6896ec9a311895d56f0f7f"
+    },
+    {
+      "path": "src/diet_verify/verify.py",
+      "git_blob": "0278058c245dbd9db39eec216e4636cc41f6a935",
+      "mode": "100644",
+      "sha256": "aaf2d417dd844d6c54c0e2ddeecb22e13e84ea0a38cf347ada07ea6b258ab6d9"
+    },
+    {
+      "path": "tests/clinical/Caddyfile",
+      "git_blob": "deabfd131a7f6207ec2dd8dee4de0e2d182f47ba",
+      "mode": "100644",
+      "sha256": "ccd7819bc50ed653ede6f53b10e31d7ec70137b141689fcb56bada1f3d481768"
+    },
+    {
+      "path": "tests/clinical/bootstrap_ig_packages.py",
+      "git_blob": "caa63abc7d661b0dc0504485e313e202409b0f9d",
+      "mode": "100644",
+      "sha256": "caf5875cebb71a72ad0b183088e03ecc1024fbb874c34781c6cb88267477deb9"
+    },
+    {
+      "path": "tests/clinical/da-vinci-baseline.spec.ts",
+      "git_blob": "7be753dbe6154f9303c695cb97b621614da8b548",
+      "mode": "100644",
+      "sha256": "52237b1aa50b3cd9518b92ee6c812614d8ca2d839a8c90d168b571b750f1102e"
+    },
+    {
+      "path": "tests/clinical/docker-compose.ig-override.yml",
+      "git_blob": "66505764be00eb07eda585b566cd272348fe929e",
+      "mode": "100644",
+      "sha256": "d17559fce17bb63062c26207a19f9e1dacd1c8049f717ba4de686e04821cccc8"
+    },
+    {
+      "path": "tests/clinical/test_package_pins.py",
+      "git_blob": "c697403bafbe1a93dbafb9ea5f10c6a8f9418d73",
+      "mode": "100644",
+      "sha256": "482e1e7a99539191431aa51fea275b67f59c9b1bd76e4ca09e3c1adc809082a2"
+    },
+    {
+      "path": "tests/clinical/udap_diagnostics.py",
+      "git_blob": "132824ff97a7b3a9cefe9a4ddef92064a946dd85",
+      "mode": "100644",
+      "sha256": "cb8c38aa778f32059522d547ca4284e7c0e8d340e993bade078d6ccf0004d67f"
+    },
+    {
+      "path": "tests/d2b/isolated-crd.spec.ts",
+      "git_blob": "d27224446b8c942328cdd48f423547319dcb0915",
+      "mode": "100644",
+      "sha256": "d0d4ec752e02028760d80523037b332d59d4657e18dfa9fedc775f662f51b8f7"
+    },
+    {
+      "path": "tests/d2b/prepare-readiness.py",
+      "git_blob": "f4564334a33e34cb23db19f3cc2ee88c7b27839e",
+      "mode": "100644",
+      "sha256": "79c4167ce401750078592c1774c4005b31189e1d30415abfc2b84ba5fab8303c"
+    },
+    {
+      "path": "tests/d2b/readiness-regression.ts",
+      "git_blob": "df1f53cad8cbba55b670b5b3e6c06f24f9f99a06",
+      "mode": "100644",
+      "sha256": "1981bbce667061182f30da03bfc1fd1d47f1db72a8adaa16ab2708b49efd57f3"
+    },
+    {
+      "path": "tests/ledger/crash_worker.py",
+      "git_blob": "0a5c20c3855861c245af8cff226bd784247a59eb",
+      "mode": "100644",
+      "sha256": "81a409dc9ccd23abe96b98d0ec7077211678814631c42fcf9c5f9146b7bf19b6"
+    },
+    {
+      "path": "tests/ledger/test_ledger.py",
+      "git_blob": "4b44f631f4d656dba59bc1707c0e97730757b0c7",
+      "mode": "100644",
+      "sha256": "af5eda7f7575890a79156c4a7698358d720b153a91de59027dffa408bfe7585b"
+    },
+    {
+      "path": "tests/ledger/test_pathnames.py",
+      "git_blob": "2445fa085775edca3eeadc76ce4e74e1c6508df4",
+      "mode": "100644",
+      "sha256": "d21c2d864edc01163a3a112e175c90180665f182e42a9eca7d26b1f87063c71a"
+    },
+    {
+      "path": "tests/ledger/test_pin_json.py",
+      "git_blob": "5bb60cb5572c063f6b086d731ae624843c625a39",
+      "mode": "100644",
+      "sha256": "7f26b32ef9963a154c3217f23c33cd35d78ee91824f0d6f26fc0f02c0cdb2efc"
+    },
+    {
+      "path": "tests/ledger/test_read_consistency.py",
+      "git_blob": "009a96a57924ec0ad62569f9eef7bf26f5687aae",
+      "mode": "100644",
+      "sha256": "3e44b65db2cfe679e1bcf02ad37bf77b3d2ca53e0bf8dc429964c0dbf50c53bc"
+    },
+    {
+      "path": "tests/operator/test_operator_run.py",
+      "git_blob": "8624b11aa07598fc9d6bcff5a51604ed95ae0b7a",
+      "mode": "100644",
+      "sha256": "1ceef872cedd11499992894212ead0601c1954020eab740c2c0e0b2e0d4a2e05"
+    },
+    {
+      "path": "tests/peer/run_reference.py",
+      "git_blob": "f75e5896cb67f3f650389287a731d4af23c686c4",
+      "mode": "100644",
+      "sha256": "0e5f9c9b0d84307f90162d1e87710c51f998fc69a0fe13f1a632647972ef7469"
+    },
+    {
+      "path": "tests/peer/test_admission.py",
+      "git_blob": "e314a21aec3f33efc0bb0157fd627924e29eb2fb",
+      "mode": "100644",
+      "sha256": "126a8c35edf742b24751eb28bd34f56dc6e1cfb31c4477c4d3f8f4bec354c688"
+    },
+    {
+      "path": "tests/peer/test_authorization_failures.py",
+      "git_blob": "e8b2c33d2e22a1713c19088e30b4679133dba131",
+      "mode": "100644",
+      "sha256": "96eb567efd17be02d766b1ecea161484a27b6982939c6f361b400970ad4a25f4"
+    },
+    {
+      "path": "tests/peer/test_cli.py",
+      "git_blob": "e3518abbbfd05f2e98ebdfb372f4b19586724e53",
+      "mode": "100644",
+      "sha256": "0d2d9731741ea9e795bd80496a1d3b44da516f5f03151335ab56745033b06ade"
+    },
+    {
+      "path": "tests/peer/test_peer.py",
+      "git_blob": "d6cd23a01d839edb2a0b60281f3241d88e1d4e67",
+      "mode": "100644",
+      "sha256": "3e7f86f48e1415d68a0e06e83752caa66f04f061a34cec7af657eebba4d5f485"
+    },
+    {
+      "path": "tests/peer/test_receipts.py",
+      "git_blob": "8a7bf2ab430111846cee52b0bd9ee8b9ac060e35",
+      "mode": "100644",
+      "sha256": "d61d7c93debf42ea7f38951fefd149b0eae5e86c6838f77cbe44ef105d40dd4e"
+    },
+    {
+      "path": "tests/peer/test_sqlite_lifetime.py",
+      "git_blob": "124207c376658bfa530b41ef3c6deaa26817fe32",
+      "mode": "100644",
+      "sha256": "d0c8273488e487229938639acce902b7e27b078c89f3c62f1930abe6ea865c23"
+    },
+    {
+      "path": "tests/verify/test_boundary_profile.py",
+      "git_blob": "3f15aa97e8487e326fc08973d74df183a7dd1e6a",
+      "mode": "100644",
+      "sha256": "8914dca06da22b368db835497730b11b234c5705b2d4e5d72c7765e36b989772"
+    },
+    {
+      "path": "tests/verify/test_verify.py",
+      "git_blob": "66b0f72aeda63a6229909605b5902b8e3c2535cf",
+      "mode": "100644",
+      "sha256": "98f12ad321e9ba9f7d6fce930923896d7576d19c84852ef2c2ffbe64d23596f3"
+    },
+    {
+      "path": "ui/app.py",
+      "git_blob": "37beeb285dd7bb83e2f7ce6abe41aa619506d3ee",
+      "mode": "100644",
+      "sha256": "2f0ab3b5ba7aba9717a62d21bd7ff784b735764f560d99808c4be822cc0c08f0"
+    },
+    {
+      "path": "ui/operator_run.py",
+      "git_blob": "3f9aa7e762e1bb0ec18838b508f902d8113c9376",
+      "mode": "100644",
+      "sha256": "70024ec14ffc72f209e49970e2c70f6b108d98bee7255833f3afcf89eea1bc68"
+    },
+    {
+      "path": "ui/requirements.txt",
+      "git_blob": "33a885dfa3af98e59ba7db89b2a1ebe56f99d582",
+      "mode": "100644",
+      "sha256": "ffc2d10a0a1ceabbba8a5a5d4c54467e70dc387a96944c2474e3436a8e0e07de"
+    }
+  ],
+  "control_fixtures": [
+    {
+      "source_path": "tests/clinical/docker-compose.ig-override.yml",
+      "path": "tests/d2b/control/docker-compose.ig-override.yml",
+      "source_revision": "a9f07ef935543bbf3de89931ad819b482b07ae25",
+      "git_blob": "66505764be00eb07eda585b566cd272348fe929e",
+      "mode": "100644"
+    },
+    {
+      "source_path": "tests/d2b/docker-compose.isolated.yml",
+      "path": "tests/d2b/control/docker-compose.isolated.yml",
+      "source_revision": "a9f07ef935543bbf3de89931ad819b482b07ae25",
+      "git_blob": "6b321e7c55247577bac9e63f1054c8604f69d511",
+      "mode": "100644"
+    }
+  ],
+  "changed_or_added": [
+    {
+      "path": ".gitignore",
+      "source_git_blob": "a2aed892e596beaaf7c4f66097521e7de5f77999",
+      "candidate_git_blob": "46f826fd6935b7ef753141d03a9838a1f4b3af46",
+      "reason": "Exclude generated archives and environments"
+    },
+    {
+      "path": "README.md",
+      "source_git_blob": "17b02f17d99f38080941c2de905710941d163f8e",
+      "candidate_git_blob": "a90ab966d4ff7b13f6fa48b768e7e1481d62c17c",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "source_git_blob": "86be03a4c29165be4890c4a4153bffa7a42252a1",
+      "candidate_git_blob": "02bfc16fe9fa0f52bbe11e8fbedfb52267832bf3",
+      "reason": "Update reference/fixture attribution"
+    },
+    {
+      "path": "contracts/evidence-v1.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "e0de6a5c3692559cd3bc8dc9809ad213cc97c108",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "contracts/peer-v1.md",
+      "source_git_blob": "a87acf9b6de03e04e6343c580d13354030e70d0b",
+      "candidate_git_blob": "8c233bbf3bd16da02a4c59028fda504e65c9e2dc",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "d79138f0070a55202edba61038a29c75048c61e2",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "07a11ca52befddef1166fc287450cc3fc55bc506",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "3a802c2d8acee32bd52cc980d5e3830fa9a7a2b0",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "90dac5834790639b9bdd259fdd017c59aa17476b",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "evidence/README.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "fc702e50da4d36e19a9c4806080c9a4d2349f77f",
+      "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "scripts/run-clinical.sh",
+      "source_git_blob": "660ddd80a4719318e59aae46331dc5487b2b5451",
+      "candidate_git_blob": "e8cd1a809167208fa93aa26d57a540ffcd74916a",
+      "reason": "Historical Git show replaced by static control fixture copies; comparison retained"
+    },
+    {
+      "path": "tests/d2b/control/README.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "0796e967f5fcb476829eb971725e7003e924031b",
+      "reason": "Attribute static historical controls"
+    },
+    {
+      "path": "ui/README.md",
+      "source_git_blob": "daed92371303d9cdb6f1089b7f5e8e4938626fb2",
+      "candidate_git_blob": "7eed75ef85c4ff857b6388e91bea4a40a9513685",
+      "reason": "Consolidated publication documentation"
+    }
+  ],
+  "historical_evidence": {
+    "run": "authenticated-20261130T012846Z-2291fa2fb776",
+    "selected_archive_sha256": "8ba7d9bf516c6c45486748abb5fd6f99bb932579262e87e679b81bb0d0c65e33",
+    "ui_verification_sha256": "54263d675f6baacc5d5ee1f16b659eb969055696190d8072c047c605f7a4843a",
+    "independent_review_sha256": "87dc74397645ceabb6c38ce1e913518cd9eb26ab064466e87b10b367f7677649",
+    "independent_audit_script_sha256": "1420880962709f84b004b1c8cb8454c756c63b1c24146deb0fd76c401a7c73dd",
+    "independent_audit_results_sha256": "6ac80c8595194310047ae1b20b1c29e95ce55a723e248e79cafaa5c698fed330",
+    "public_bundle": "Pending original artifact availability and review; no fabricated replacement"
+  },
+  "candidate_validation": {
+    "hosted_unit_runs": [
+      {
+        "id": 46506589734,
+        "revision": "915038cb2d53ac25dbb4fc2bb8f834cd124a6b9e",
+        "conclusion": "success"
+      },
+      {
+        "id": 46506711616,
+        "revision": "0639ceddbfeba5d5b84792df87d527c8b943c0c9",
+        "conclusion": "success"
+      }
+    ],
+    "fresh_local_integrated_run": null,
+    "owner_acceptance": null,
+    "fixture_terminology_attribution_review": "pending",
+    "A11": "partial"
+  }
+}

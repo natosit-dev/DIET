@@ -1,0 +1,7 @@
+# Test-only local TLS termination for the upstream provider OAuth callback.
+# No production trust claims: Caddy's ephemeral local CA is accepted only by
+# Playwright's existing ignoreHTTPSErrors dev setting.
+https://localhost:8443 {
+  tls internal
+  reverse_proxy 127.0.0.1:8080
+}

@@ -1,0 +1,45 @@
+name: "D2b — Isolated clinical path"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/isolated-clinical.yml"
+      - "tests/d2b/**"
+      - "tests/clinical/**"
+      - "config/**"
+      - "deploy/isolated/**"
+      - "scripts/bootstrap.sh"
+      - "scripts/run-clinical.sh"
+      - "scripts/collect-evidence.sh"
+      - "scripts/clinical-config.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-clinical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      EVIDENCE_DIR: ${{ github.workspace }}/evidence/runs/d2b-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read selected Bun version
+        id: selected
+        run: |
+          python3 scripts/clinical-config.py validate config/reference-stack.json | jq -er '"bun=" + .toolchain.bun' >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.selected.outputs.bun }}
+      - name: Prepare public reference dependencies
+        run: bash scripts/bootstrap.sh
+      - name: Run isolated clinical control comparison
+        run: bash scripts/run-clinical.sh --mode isolated --compare-control
+      - name: Upload synthetic execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diet-d2b-clinical-evidence
+          path: ${{ env.EVIDENCE_DIR }}
+          if-no-files-found: warn
+          retention-days: 30

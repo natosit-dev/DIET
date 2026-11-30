@@ -1,0 +1,121 @@
+name: "Local unit tests"
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record runtime
+        run: python -c 'import sys, sqlite3; print(sys.version); print(sqlite3.sqlite_version)'
+      - name: Ledger tests
+        run: bash scripts/test-ledger.sh
+  operator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Operator tests
+        run: python -W error::ResourceWarning -m unittest discover -s tests/operator -v
+      - name: Reference dependency selection tests (offline)
+        run: python -W error::ResourceWarning -m unittest discover -s tests/clinical -p test_package_pins.py -v
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selected verifier dependencies
+        run: python -m pip install -r src/diet_verify/requirements.txt
+      - name: Record runtime
+        run: |
+          python -c 'import sys, sqlite3, jwt, cryptography; print(sys.version, sqlite3.sqlite_version, jwt.__version__, cryptography.__version__)'
+          openssl version
+      - name: Verify synthetic receipts and actual participant provisioning
+        run: PYTHONPATH=src python -W error::ResourceWarning -m unittest discover -s tests/verify -v
+  peer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selected peer dependencies
+        run: python -m pip install -r deploy/peer/requirements.txt
+      - name: Record runtime
+        run: |
+          python -c 'import sys, sqlite3, jwt, cryptography; print(sys.version, sqlite3.sqlite_version, jwt.__version__, cryptography.__version__)'
+          openssl version
+      - name: Actual participant TLS, signed evidence and failure regressions
+        env:
+          DIET_P023_PUBLIC_DIR: ${{ runner.temp }}/diet-p023-public
+        run: bash scripts/test-peer.sh
+      - name: Retain actual synthetic public verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diet-p023-public-evidence
+          path: ${{ runner.temp }}/diet-p023-public
+          if-no-files-found: error
+          retention-days: 30
+  sqlite-lifetime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install existing peer dependencies
+        run: python -m pip install -r deploy/peer/requirements.txt
+      - name: Record diagnostic runtime
+        run: |
+          python -c 'import sys, sqlite3, jwt, cryptography; print(sys.version, sqlite3.sqlite_version, jwt.__version__, cryptography.__version__)'
+          openssl version
+          git rev-parse HEAD
+      - name: Trace allocations and check all regression suites for resource warnings
+        env:
+          PYTHONPATH: src
+          PYTHONTRACEMALLOC: '10'
+          PYTHONUNBUFFERED: '1'
+        shell: bash
+        run: |
+          set -o pipefail
+          dir="$RUNNER_TEMP/diet-sqlite-diagnostics"
+          mkdir -p "$dir"
+          failed=0
+          for suite in peer ledger verify operator; do
+            echo "DIAGNOSTIC_SUITE=$suite"
+            python -X dev -W always::ResourceWarning -m unittest discover -s "tests/$suite" -v 2>&1 | tee "$dir/$suite.txt"
+            code=${PIPESTATUS[0]}
+            echo "DIAGNOSTIC_TEST_EXIT=$suite:$code"
+            if [[ "$code" != 0 ]]; then failed=1; fi
+            warnings=$(grep -c 'ResourceWarning:' "$dir/$suite.txt" || true)
+            finalization=$(grep -Ec 'Exception ignored (in:|while)|Error in sys\.unraisablehook' "$dir/$suite.txt" || true)
+            echo "DIAGNOSTIC_WARNINGS=$suite:$warnings FINALIZATION_EXCEPTIONS=$finalization"
+            if [[ "$warnings" != 0 || "$finalization" != 0 ]]; then failed=1; fi
+          done
+          exit "$failed"
+      - name: Preserve allocation traces and test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diet-sqlite-diagnostics
+          path: ${{ runner.temp }}/diet-sqlite-diagnostics
+          if-no-files-found: error
+          retention-days: 30

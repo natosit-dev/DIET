@@ -378,13 +378,13 @@
     {
       "path": ".gitignore",
       "source_git_blob": "a2aed892e596beaaf7c4f66097521e7de5f77999",
-      "candidate_git_blob": "46f826fd6935b7ef753141d03a9838a1f4b3af46",
+      "candidate_git_blob": "dfd714358d1688018e76eed78e754ab4c8c4d8ce",
       "reason": "Exclude generated archives and environments"
     },
     {
       "path": "README.md",
       "source_git_blob": "17b02f17d99f38080941c2de905710941d163f8e",
-      "candidate_git_blob": "8e045be2864751b207df3438f0ae34a2aae63fe9",
+      "candidate_git_blob": "4f325fbfb9d1aa7349444f521c7642cd0a6e7f19",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -414,7 +414,7 @@
     {
       "path": "docs/LIMITATIONS.md",
       "source_git_blob": null,
-      "candidate_git_blob": "b6bcdd834b1d40e7bd0bcef651f848bc050983bc",
+      "candidate_git_blob": "b38523b2f86e0d2187fdf756a4df99ab7667f486",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -426,13 +426,13 @@
     {
       "path": "docs/VALIDATION.md",
       "source_git_blob": null,
-      "candidate_git_blob": "8d07b07e5b3e8b9bd29da80d1f051fe0b13f481e",
+      "candidate_git_blob": "cad8c3aae48e5f1e8b4ca1eabc90b0c30adeb0a1",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "evidence/README.md",
       "source_git_blob": null,
-      "candidate_git_blob": "77971b33d863ad7ffe97c8af7419a7eeddd887d8",
+      "candidate_git_blob": "9c0c894bf7be0265da02150015e6d65467b49264",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -452,6 +452,96 @@
       "source_git_blob": "daed92371303d9cdb6f1089b7f5e8e4938626fb2",
       "candidate_git_blob": "7eed75ef85c4ff857b6388e91bea4a40a9513685",
       "reason": "Consolidated publication documentation"
+    },
+    {
+      "path": "evidence/example/MANIFEST.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "c358daa82f26562529f157d46ca599526c8bf246",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/README.md",
+      "source_git_blob": null,
+      "candidate_git_blob": "61e6ec1dc81833c8d3d7168fdf2d6413fbc30c8f",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/diet-source-sha.txt",
+      "source_git_blob": null,
+      "candidate_git_blob": "27de3d370ea05f335985f43544d111f6541afa9f",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/directory.jws",
+      "source_git_blob": null,
+      "candidate_git_blob": "347fa0be9cea92571babf853d869ae68cab018fe",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/effective-config-comparison.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "b08995ce9d61220d31d543f3cb1692ded743ded4",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/exit-status.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "1fb5aa190860cb7e57125090667f8f02b6e29e8e",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/expected.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "1409513f0cff450283939675973c705f9d9bf913",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/independent-verifier.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "06080ed0006a06c5945cbfaaa4a09ced06edf543",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/issuer.pem",
+      "source_git_blob": null,
+      "candidate_git_blob": "d81367116080719683ccfcd5b49d0f6f2378a508",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/policy.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "9fac1023f8166e3fc2d8415351e177ee4111fbb1",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/recipient.jws",
+      "source_git_blob": null,
+      "candidate_git_blob": "a81e69a5c3d00e1daf144961931e9fe278788ce3",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/request.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "5814a2707e98df157b87ddc3b5fec27dbd2becd6",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/response.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "9444789a9ace0f96d9613be0f6cfb37540ca44a3",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/result.json",
+      "source_git_blob": null,
+      "candidate_git_blob": "68e64d11abf92505a48b7877134b23f64fd6ffb3",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
+    },
+    {
+      "path": "evidence/example/sender.jws",
+      "source_git_blob": null,
+      "candidate_git_blob": "6fd559d6d03a38f80886773362d4ed8c774ebbd3",
+      "reason": "Reviewed fresh-run offline example; source archive mapping in example/MANIFEST.json"
     }
   ],
   "historical_evidence": {
@@ -461,7 +551,7 @@
     "independent_review_sha256": "87dc74397645ceabb6c38ce1e913518cd9eb26ab064466e87b10b367f7677649",
     "independent_audit_script_sha256": "1420880962709f84b004b1c8cb8454c756c63b1c24146deb0fd76c401a7c73dd",
     "independent_audit_results_sha256": "6ac80c8595194310047ae1b20b1c29e95ce55a723e248e79cafaa5c698fed330",
-    "public_bundle": "Pending original artifact availability and review; no fabricated replacement"
+    "public_bundle": "New fresh-checkout run selected instead of older run; see candidate_validation.fresh_local_integrated_run.selected_evidence"
   },
   "candidate_validation": {
     "hosted_unit_runs": [
@@ -484,7 +574,7 @@
     "fresh_local_integrated_run": {
       "id": "d2b-20261201T013748Z-63423",
       "revision": "bf0e0a5214ec52cca3c79c01ac872cc7e6464e72",
-      "basis": "owner-supplied terminal transcript and displayed JSON; original artifact bytes pending",
+      "basis": "owner-supplied transcript and exact selected evidence archive; independent signature/descriptor/manifest checks completed",
       "source_sha256_match": {
         "checked": 58,
         "mismatches": 0
@@ -518,7 +608,16 @@
       "recipient_receipt_sha256": "ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c",
       "sender_receipt_sha256": "e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad",
       "cleanup_failures": [],
-      "qualification": "fresh clone on prepared host; reused build caches; no independent raw audit or full build provenance"
+      "qualification": "fresh clone on prepared host; reused build caches; selected signed artifacts independently checked, raw body and backend log audit and full build provenance not established",
+      "selected_evidence": {
+        "archive_sha256": "c04e6b6df6ef7dfff013797e5186171e80dd6cebeedef6722c1004ba08ce592f",
+        "archive_regular_files": 21,
+        "manifest_references_verified": 12,
+        "independent_signature_verification": "PASS",
+        "example_path": "evidence/example",
+        "example_manifest_sha256": "05a684bfd875f10a91ec79d44e3e8c465cca9f54e9ddd51cb09a1ab6412159f6",
+        "exact_selected_files": 13
+      }
     },
     "owner_acceptance": null,
     "fixture_terminology_attribution_review": "pending",

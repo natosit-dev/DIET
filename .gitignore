@@ -46,3 +46,6 @@ __pycache__/
 *.gz
 .venv/
 node_modules/
+
+# Explicitly reviewed synthetic test public key (not private material)
+!evidence/example/issuer.pem

@@ -2,6 +2,6 @@
 
 The historical run and independent review are summarized in [validation](../docs/VALIDATION.md), with fingerprints in [provenance](../PROVENANCE.json).
 
-A compact public-key verification example from the fresh checkout run d2b-20261201T013748Z-63423 is intended here after exact exported bytes are available and reviewed. The owner supplied its path inventory and runner/verifier reports; the actual signed artifacts have not yet been inspected for publication. Do not fabricate a bundle or substitute an unrelated generated example for historical evidence. The existing verifier and peer regression suites exercise ephemeral synthetic artifacts; the authenticated runner exports a new verification set.
+The [offline verification example](example/README.md) is an exact-byte, deduplicated selection from fresh checkout run d2b-20261201T013748Z-63423. Its manifest records original archive paths, SHA-256 and the independent signature/commitment checks. It is runnable without Docker or participant state. The original archive is retained by the owner, not redistributed wholesale.
 
-Raw clinical bodies, private keys, databases, full logs and ZIP archives are not part of the source distribution. The issuer public key supplied with an example is a test anchor, not externally established issuer provenance. Review all intended fixture bytes and rights before committing them.
+Raw clinical bodies, private keys, databases, full logs and ZIP archives are not part of the source distribution. The included public key is a synthetic test anchor, not independently established issuer provenance. Final fixture, terminology and attribution review remains a publication gate.

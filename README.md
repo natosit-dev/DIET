@@ -36,6 +36,6 @@ For the Docker clinical experiment, install the prerequisites and follow the run
 
 The November 30, 2026 run recorded an isolated clinical control (200 → 502 → 200), an authenticated synthetic request returning two CDS cards, byte-identical replay (4,040 bytes), local denial (403), one observed recipient-backend POST across first request/replay/denial, and two distinct valid signatures classified MATCH. Independent audit of supplied evidence passed 193 programmed consistency assertions, not 193 runtime tests. See the validation and limitations before interpreting these observations.
 
-**Release candidate:** clean-clone validation of this transferred repository, fixture and attribution review, A11 disposition and owner acceptance are pending. Historical results are not results of executing this repository.
+**Release candidate:** an owner-executed fresh checkout at bf0e0a5214ec52cca3c79c01ac872cc7e6464e72 reproduced the bounded integrated result on December 1, 2026 UTC (November 30 local time). All 58 transferred source hashes matched; control configuration hashes matched; run and collection exited 0; authenticated result PASS and independent verifier MATCH were reported. Existing host dependencies and Docker caches were reused. Raw artifact audit, fixture/attribution review, A11 disposition and owner acceptance remain pending. See [validation](docs/VALIDATION.md#fresh-checkout-reproduction).
 
 DIET-authored source: Apache-2.0; third-party materials retain their licenses. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).

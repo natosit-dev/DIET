@@ -41,4 +41,28 @@ The original independent review supported the bounded architectural hypothesis a
 
 ## This repository
 
-Source transfer is distinct from validation. The historical control Git lookups were replaced by verbatim static fixtures. Fresh-clone regression, integrated execution, final content/rights review, and owner authorization remain pending. Results must identify the actual transferred revision. No new clinical run is claimed here.
+Source transfer is distinct from validation. The historical control Git lookups were replaced by verbatim static fixtures. Hosted regression workflow 46507114050 passed all five jobs on ac0d796a14b648f2abdea74f31050550b6232443. The owner then executed the integrated experiment from a fresh clone at bf0e0a5214ec52cca3c79c01ac872cc7e6464e72.
+
+## Fresh checkout reproduction
+
+Run d2b-20261201T013748Z-63423, 2026-12-01 UTC (November 30 local). Basis: owner-supplied terminal transcript, result and verifier JSON displayed in conversation, and public export path inventory. Not a coordinator-executed clinical run or independently rehashed raw evidence archive.
+
+| Observation | Reported result |
+|---|---|
+| Fresh checkout | Expected HEAD, initial git status empty; 58/58 source SHA-256 hashes matched |
+| Bootstrap | Fresh pinned provider checkout; four selected IG package hashes verified |
+| Configuration control | Both normalized hashes e6568d60dd5a1ccb4dac54948d56414f1ff38f8581fa667da9abbc6b7e27cc6e |
+| Isolated control | Playwright 1 passed; readiness controls passed; payer stopped and restored |
+| Integrated execution | run_exit 0, collection_exit 0, authenticated PASS |
+| New transaction | 9826a707fdf44ff980136acdf2cb4084 |
+| Authority removed | true before exchange |
+| First and replay | 200/recorded, 4040 bytes each, identical reported response SHA-256 |
+| Denial | 403/denied, zero bytes |
+| Recipient backend | Counts before 0, after first 1, final 1 |
+| CDS cards | 2 |
+| Independent verifier | MATCH, three VALID input records representing two distinct signers, no missing phases; both context flags true |
+| Cleanup | No reported peer cleanup failures; reference containers and networks removed |
+
+The sender receipt appears twice with identical digest; this is not a third independent signer. The reported body and descriptor digests are different commitments. See PROVENANCE.json for the new run's reported fingerprints. No raw body rehash, independent log recount, receipt signature re-verification or independent issuer/expectation custody is claimed for this run yet.
+
+The fresh checkout reused OS/browser prerequisites and Docker build caches. The same upstream terminology, search initialization and issuer metadata warnings remain. A11 is materially strengthened for fresh-repository portability on a prepared host, but independent fresh-host execution and full dependency/build provenance remain unestablished; A11 stays partial. Final content/rights review, artifact inspection and owner authorization remain outstanding.

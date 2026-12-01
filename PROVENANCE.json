@@ -384,7 +384,7 @@
     {
       "path": "README.md",
       "source_git_blob": "17b02f17d99f38080941c2de905710941d163f8e",
-      "candidate_git_blob": "a90ab966d4ff7b13f6fa48b768e7e1481d62c17c",
+      "candidate_git_blob": "8e045be2864751b207df3438f0ae34a2aae63fe9",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -414,7 +414,7 @@
     {
       "path": "docs/LIMITATIONS.md",
       "source_git_blob": null,
-      "candidate_git_blob": "07a11ca52befddef1166fc287450cc3fc55bc506",
+      "candidate_git_blob": "b6bcdd834b1d40e7bd0bcef651f848bc050983bc",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -426,13 +426,13 @@
     {
       "path": "docs/VALIDATION.md",
       "source_git_blob": null,
-      "candidate_git_blob": "90dac5834790639b9bdd259fdd017c59aa17476b",
+      "candidate_git_blob": "8d07b07e5b3e8b9bd29da80d1f051fe0b13f481e",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "evidence/README.md",
       "source_git_blob": null,
-      "candidate_git_blob": "fc702e50da4d36e19a9c4806080c9a4d2349f77f",
+      "candidate_git_blob": "77971b33d863ad7ffe97c8af7419a7eeddd887d8",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -474,9 +474,52 @@
         "id": 46506711616,
         "revision": "0639ceddbfeba5d5b84792df87d527c8b943c0c9",
         "conclusion": "success"
+      },
+      {
+        "id": 46507114050,
+        "revision": "ac0d796a14b648f2abdea74f31050550b6232443",
+        "conclusion": "success"
       }
     ],
-    "fresh_local_integrated_run": null,
+    "fresh_local_integrated_run": {
+      "id": "d2b-20261201T013748Z-63423",
+      "revision": "bf0e0a5214ec52cca3c79c01ac872cc7e6464e72",
+      "basis": "owner-supplied terminal transcript and displayed JSON; original artifact bytes pending",
+      "source_sha256_match": {
+        "checked": 58,
+        "mismatches": 0
+      },
+      "ig_packages_verified": 4,
+      "run_exit": 0,
+      "collection_exit": 0,
+      "control_revision": "a9f07ef935543bbf3de89931ad819b482b07ae25",
+      "control_hash": "e6568d60dd5a1ccb4dac54948d56414f1ff38f8581fa667da9abbc6b7e27cc6e",
+      "refactor_hash": "e6568d60dd5a1ccb4dac54948d56414f1ff38f8581fa667da9abbc6b7e27cc6e",
+      "status": "PASS",
+      "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+      "authority_removed": true,
+      "request_body_sha256": "2a2bdaca2734e78474bd084deafd678416fdcf1c2369f29963badc599786eba9",
+      "request_descriptor_sha256": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+      "response_body_sha256": "55a3572107286b236ff0cd44f22d1767f19cf1108e0f9b7819804d6785bf8115",
+      "response_descriptor_sha256": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+      "first_status": 200,
+      "replay_status": 200,
+      "response_bytes": 4040,
+      "denied_status": 403,
+      "denied_bytes": 0,
+      "backend_posts_before": 0,
+      "backend_posts_after_first": 1,
+      "backend_posts_final": 1,
+      "cards": 2,
+      "verification": "MATCH",
+      "distinct_signers": 2,
+      "valid_records": 3,
+      "directory_sha256": "6ac2aa7d8a08202fda3c2f279fd4dc08df7e0c653559a1759b20fee5aae428f3",
+      "recipient_receipt_sha256": "ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c",
+      "sender_receipt_sha256": "e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad",
+      "cleanup_failures": [],
+      "qualification": "fresh clone on prepared host; reused build caches; no independent raw audit or full build provenance"
+    },
     "owner_acceptance": null,
     "fixture_terminology_attribution_review": "pending",
     "A11": "partial"

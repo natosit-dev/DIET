@@ -1,6 +1,6 @@
 {
   "schema": "diet-publication-provenance-v1",
-  "status": "private candidate; owner acceptance and publication pending",
+  "status": "v0.1.0 source-only experimental release authorized; visibility and tag are separate GitHub actions",
   "original_integrated_revision": "57cded67b7f49a5565cef076addea0d8cddf64e0",
   "archive_transfer_revision": "8d5062c05e02d17839607b11ce47c453b92d65f7",
   "original_revision_comparison": "Nine documentation-only changes; no intervening runtime, test, configuration or deployment changes",
@@ -384,13 +384,13 @@
     {
       "path": "README.md",
       "source_git_blob": "17b02f17d99f38080941c2de905710941d163f8e",
-      "candidate_git_blob": "4f325fbfb9d1aa7349444f521c7642cd0a6e7f19",
+      "candidate_git_blob": "482bfd3a3434321996ddaf7c640f453693002941",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "THIRD_PARTY.md",
       "source_git_blob": "86be03a4c29165be4890c4a4153bffa7a42252a1",
-      "candidate_git_blob": "02bfc16fe9fa0f52bbe11e8fbedfb52267832bf3",
+      "candidate_git_blob": "6375b1a9bba3318be230f89a86b8b640fc9f1bc9",
       "reason": "Update reference/fixture attribution"
     },
     {
@@ -414,25 +414,25 @@
     {
       "path": "docs/LIMITATIONS.md",
       "source_git_blob": null,
-      "candidate_git_blob": "b38523b2f86e0d2187fdf756a4df99ab7667f486",
+      "candidate_git_blob": "70d1c4013156644bcd41be7f897ed6290ac123dd",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "docs/RUNBOOK.md",
       "source_git_blob": null,
-      "candidate_git_blob": "3a802c2d8acee32bd52cc980d5e3830fa9a7a2b0",
+      "candidate_git_blob": "a323bd15ebb03e5097cbd399779f4b084a491d5e",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "docs/VALIDATION.md",
       "source_git_blob": null,
-      "candidate_git_blob": "cad8c3aae48e5f1e8b4ca1eabc90b0c30adeb0a1",
+      "candidate_git_blob": "f256e00ee4321e3323bccfaac12d602f372e12c3",
       "reason": "Consolidated publication documentation"
     },
     {
       "path": "evidence/README.md",
       "source_git_blob": null,
-      "candidate_git_blob": "9c0c894bf7be0265da02150015e6d65467b49264",
+      "candidate_git_blob": "1b429be30892c6f04edc6a139fc7e1b29adef21f",
       "reason": "Consolidated publication documentation"
     },
     {
@@ -569,6 +569,12 @@
         "id": 46507114050,
         "revision": "ac0d796a14b648f2abdea74f31050550b6232443",
         "conclusion": "success"
+      },
+      {
+        "id": 46563001714,
+        "revision": "e44cc79a161e7abc5fc90b9c30be7b9e210810a7",
+        "conclusion": "success",
+        "jobs": 5
       }
     ],
     "fresh_local_integrated_run": {
@@ -619,8 +625,38 @@
         "exact_selected_files": 13
       }
     },
-    "owner_acceptance": null,
-    "fixture_terminology_attribution_review": "pending",
+    "owner_acceptance": {
+      "disposition": "GO for bounded experimental source-only v0.1.0; A11 partial",
+      "basis": "Owner response to final publication review: Looks like we're good to go!",
+      "reviewed_revision": "e44cc79a161e7abc5fc90b9c30be7b9e210810a7"
+    },
+    "fixture_terminology_attribution_review": {
+      "status": "scoped disclosure review complete; no obvious blocker reported",
+      "qualification": "not comprehensive legal clearance or exhaustive secret scan; third-party notices and limitations retained"
+    },
     "A11": "partial"
+  },
+  "release": {
+    "version": "v0.1.0",
+    "reviewed_revision": "e44cc79a161e7abc5fc90b9c30be7b9e210810a7",
+    "review": {
+      "recommendation": "GO for bounded source-only experiment",
+      "reported_checks": [
+        "13 evidence artifact hashes and byte counts",
+        "example manifest provenance hash",
+        "decoded receipt commitments",
+        "public-only PEM",
+        "14 commit trees and disclosure filenames"
+      ],
+      "not_performed": [
+        "new Docker run",
+        "repeat cryptographic audit",
+        "comprehensive legal clearance",
+        "exhaustive secret scan"
+      ]
+    },
+    "A11": "partial",
+    "scope": "synthetic single-host experiment, not production or clinical conformance",
+    "publication": "authorized; visibility change and tag creation not performed by this record"
   }
 }

@@ -44,6 +44,6 @@ bash scripts/verify-receipts.sh --issuer-key issuer.pem --issuer-id diet-test-di
 
 Files are placeholders for actual export paths; preserve exact bytes. No live clinical stack or participant private state is required. A bundle-supplied key alone does not establish external issuer identity. See [evidence profile](../contracts/evidence-v1.md).
 
-## Publication candidate checks
+## Reproduction checks
 
 Run all suites and the integrated experiment from a clean clone. Inspect configuration comparison, independent receipt verification, exact replay, backend log counts and cleanup. Record source SHA and raw evidence separately. Do not treat historical PASS or CI alone as fresh integrated execution.

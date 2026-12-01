@@ -1,0 +1,8 @@
+{
+  "schema": "diet-response-v1",
+  "request_digest": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+  "status": 200,
+  "content_type": "text/json;charset=UTF-8",
+  "content_encoding": "identity",
+  "body_sha256": "55a3572107286b236ff0cd44f22d1767f19cf1108e0f9b7819804d6785bf8115"
+}

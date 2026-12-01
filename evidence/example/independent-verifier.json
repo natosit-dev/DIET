@@ -1,0 +1,49 @@
+{
+  "expected": {
+    "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+    "sender_id": "sender-A",
+    "recipient_id": "recipient-B",
+    "operation": "crd-encounter-start-v1"
+  },
+  "directory_sha256": "6ac2aa7d8a08202fda3c2f279fd4dc08df7e0c653559a1759b20fee5aae428f3",
+  "as_of": "2026-12-01T01:41:41.161004+00:00",
+  "records": [
+    {
+      "sha256": "ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c",
+      "verdict": "VALID",
+      "phase": "recipient_result",
+      "signer": "recipient-B",
+      "request_digest": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+      "response_digest": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+      "operation": "crd-encounter-start-v1"
+    },
+    {
+      "sha256": "e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad",
+      "verdict": "VALID",
+      "phase": "sender_observed",
+      "signer": "sender-A",
+      "request_digest": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+      "response_digest": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+      "operation": "crd-encounter-start-v1"
+    },
+    {
+      "sha256": "e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad",
+      "verdict": "VALID",
+      "phase": "sender_observed",
+      "signer": "sender-A",
+      "request_digest": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+      "response_digest": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+      "operation": "crd-encounter-start-v1"
+    }
+  ],
+  "limits": [
+    "Signed assertions and commitment agreement only; not clinical truth or actual signing time.",
+    "Single archived directory; no current membership, rollback, policy enforcement, or completeness guarantee.",
+    "MATCH compares signed commitments to expected operation; does not establish advertised operation or authorization."
+  ],
+  "snapshot_valid_at_evaluation": true,
+  "generation": 1,
+  "expected_operation_advertised_by_both": true,
+  "classification": "MATCH",
+  "missing_phases": []
+}

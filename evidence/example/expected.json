@@ -1,0 +1,6 @@
+{
+  "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+  "sender_id": "sender-A",
+  "recipient_id": "recipient-B",
+  "operation": "crd-encounter-start-v1"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "synthetic CRD, direct authenticated DIET edges, bilateral signed observations; no production or clinical conformance claim",
+  "request_body_sha256": "2a2bdaca2734e78474bd084deafd678416fdcf1c2369f29963badc599786eba9",
+  "authority_removed_before_exchange": true,
+  "first": {
+    "status": 200,
+    "outcome": "recorded",
+    "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+    "request_sha256": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+    "response_sha256": "55a3572107286b236ff0cd44f22d1767f19cf1108e0f9b7819804d6785bf8115",
+    "response_bytes": 4040
+  },
+  "backend_posts_before": 0,
+  "backend_posts_after_first": 1,
+  "replay": {
+    "status": 200,
+    "outcome": "recorded",
+    "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+    "request_sha256": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+    "response_sha256": "55a3572107286b236ff0cd44f22d1767f19cf1108e0f9b7819804d6785bf8115",
+    "response_bytes": 4040
+  },
+  "denied": {
+    "status": 403,
+    "outcome": "denied",
+    "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+    "request_sha256": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+    "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_bytes": 0
+  },
+  "backend_posts_final": 1,
+  "cards": 2,
+  "verification": "MATCH",
+  "response_descriptor_sha256": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+  "recipient_receipt": "receipt-ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c.jws",
+  "cleanup_failures": []
+}

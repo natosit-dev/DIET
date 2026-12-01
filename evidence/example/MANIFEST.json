@@ -1,0 +1,95 @@
+{
+  "schema": "diet-reviewed-example-v1",
+  "source_archive_sha256": "c04e6b6df6ef7dfff013797e5186171e80dd6cebeedef6722c1004ba08ce592f",
+  "source_run": "d2b-20261201T013748Z-63423",
+  "source_revision": "bf0e0a5214ec52cca3c79c01ac872cc7e6464e72",
+  "selection": "Deduplicated exact-byte selection; filenames shortened; original full archive retained separately by owner",
+  "files": [
+    {
+      "path": "diet-source-sha.txt",
+      "source_path": "diet-source-sha.txt",
+      "sha256": "c6aee4b264ce29c99618cbd84946f7d3b1edf929a6c7a22debadc08b5a76dfba",
+      "bytes": 41
+    },
+    {
+      "path": "exit-status.json",
+      "source_path": "exit-status.json",
+      "sha256": "afbb29b5344cc0c4c5a36711681f489dfb344844c4fc4bc2d3c93c3a7f836e62",
+      "bytes": 35
+    },
+    {
+      "path": "effective-config-comparison.json",
+      "source_path": "effective-config-comparison.json",
+      "sha256": "8876f3bc4898068df087e1d9acb7ae36e18f5f70941c74557b43cdff8ff49677",
+      "bytes": 229
+    },
+    {
+      "path": "result.json",
+      "source_path": "p019/result.json",
+      "sha256": "36d3b6b859e4f8c7755e85da915aa32ed805b22b85476a0a7eefc707840248fb",
+      "bytes": 1619
+    },
+    {
+      "path": "independent-verifier.json",
+      "source_path": "p019/independent-verifier.json",
+      "sha256": "2eb05ec27eb1f48a39834440bafd65dcbf9dffeab6f0ff796dbaef8ef15a39e7",
+      "bytes": 2095
+    },
+    {
+      "path": "issuer.pem",
+      "source_path": "p019/public/issuer.pem",
+      "sha256": "11f7174d02a097c74d502a383425619432e910473f06acfd21fb87b679b64919",
+      "bytes": 178
+    },
+    {
+      "path": "expected.json",
+      "source_path": "p019/public/expected.json",
+      "sha256": "961082a96c5751d0c606436ab63e83907cae80ecc4eaf2da427f9e05680c289e",
+      "bytes": 151
+    },
+    {
+      "path": "directory.jws",
+      "source_path": "p019/public/recipient/directory-6ac2aa7d8a08202fda3c2f279fd4dc08df7e0c653559a1759b20fee5aae428f3.jws",
+      "sha256": "6ac2aa7d8a08202fda3c2f279fd4dc08df7e0c653559a1759b20fee5aae428f3",
+      "bytes": 1313
+    },
+    {
+      "path": "recipient.jws",
+      "source_path": "p019/public/recipient/receipt-ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c.jws",
+      "sha256": "ff11cc09c6811068987beedb5eff9fa73657a08eff2fde0ea766cf5aa7f8a79c",
+      "bytes": 1103
+    },
+    {
+      "path": "sender.jws",
+      "source_path": "p019/public/sender/receipt-e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad.jws",
+      "sha256": "e7ac9f2aa4aeeadab51ef20e95c4db45a9c613efe2ee1468c56f26148ae262ad",
+      "bytes": 1019
+    },
+    {
+      "path": "request.json",
+      "source_path": "p019/public/recipient/request-b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396.json",
+      "sha256": "b4fbba69b1ba306f2fc1c7aa9a6a7b99b948d5f66ffe5ca7506d59010a670396",
+      "bytes": 415
+    },
+    {
+      "path": "response.json",
+      "source_path": "p019/public/recipient/response-1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c.json",
+      "sha256": "1e1e8acc0b30b5ba3049911eff9ef97f96b6cf10d8e16832f0ef72f45c25760c",
+      "bytes": 304
+    },
+    {
+      "path": "policy.json",
+      "source_path": "p019/public/recipient/policy-d34e9782bb2b065e4bb89bd7242dd29d7e9b05c6342dc40c675aa47f33e83abb.json",
+      "sha256": "d34e9782bb2b065e4bb89bd7242dd29d7e9b05c6342dc40c675aa47f33e83abb",
+      "bytes": 99
+    }
+  ],
+  "review": {
+    "archive_regular_files": 21,
+    "participant_manifest_references_verified": 12,
+    "signature_checks": "ES256 directory and two distinct Ed25519 receipts independently verified with cryptography 46.0.4, exact signing inputs; no DIET import",
+    "commitments": "Exact request/response descriptor and recipient policy SHA-256 match signed commitments; both role records and transaction expectation agree",
+    "excluded": "Duplicate artifacts and participant manifests not redistributed; original manifest references inspected; raw clinical bodies, backend logs, databases, credentials and private keys not supplied in this archive",
+    "limits": "Bundle-provided test trust anchor and expectation do not establish independent external identity or custody; no new raw body rehash or independent backend log recount."
+  }
+}

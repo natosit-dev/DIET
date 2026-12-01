@@ -1,0 +1,12 @@
+{
+  "schema": "diet-request-v1",
+  "sender_id": "sender-A",
+  "recipient_id": "recipient-B",
+  "tx_id": "9826a707fdf44ff980136acdf2cb4084",
+  "operation": "crd-encounter-start-v1",
+  "method": "POST",
+  "target": "/cds-services/encounter-start-crd",
+  "content_type": "application/json",
+  "body_sha256": "2a2bdaca2734e78474bd084deafd678416fdcf1c2369f29963badc599786eba9",
+  "admit_until": "2026-12-01T01:56:38Z"
+}

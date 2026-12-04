@@ -1,0 +1,104 @@
+{
+  "base": {
+    "title": "Base FHIR (R4, R4B, R5)",
+    "prefixes": [],
+    "priority": "P0"
+  },
+  "us-core": {
+    "title": "US Core",
+    "prefixes": [
+      "hl7.fhir.us.core"
+    ],
+    "priority": "P0"
+  },
+  "terminology": {
+    "title": "HL7 terminology",
+    "prefixes": [
+      "hl7.terminology"
+    ],
+    "priority": "P0"
+  },
+  "extensions": {
+    "title": "FHIR extensions",
+    "prefixes": [
+      "hl7.fhir.uv.extensions",
+      "hl7.fhir.uv.tools"
+    ],
+    "priority": "P0"
+  },
+  "prior-auth": {
+    "title": "Da Vinci prior authorization",
+    "prefixes": [
+      "hl7.fhir.us.davinci-crd",
+      "hl7.fhir.us.davinci-dtr",
+      "hl7.fhir.us.davinci-pas"
+    ],
+    "priority": "P0"
+  },
+  "davinci": {
+    "title": "Other Da Vinci",
+    "prefixes": [
+      "hl7.fhir.us.davinci"
+    ],
+    "priority": "P1"
+  },
+  "smart": {
+    "title": "SMART App Launch",
+    "prefixes": [
+      "hl7.fhir.uv.smart-app-launch"
+    ],
+    "priority": "P1"
+  },
+  "cds-hooks": {
+    "title": "CDS Hooks",
+    "prefixes": [
+      "hl7.fhir.uv.cds-hooks",
+      "cds.hooks"
+    ],
+    "priority": "P1"
+  },
+  "sdc": {
+    "title": "Structured Data Capture",
+    "prefixes": [
+      "hl7.fhir.uv.sdc"
+    ],
+    "priority": "P1"
+  },
+  "bulk": {
+    "title": "Bulk Data",
+    "prefixes": [
+      "hl7.fhir.uv.bulkdata"
+    ],
+    "priority": "P1"
+  },
+  "fast": {
+    "title": "FAST",
+    "prefixes": [
+      "hl7.fhir.uv.fast",
+      "hl7.fhir.us.fast"
+    ],
+    "priority": "P1"
+  },
+  "v2": {
+    "title": "HL7 v2 to FHIR",
+    "prefixes": [
+      "hl7.fhir.uv.v2mappings"
+    ],
+    "priority": "P1"
+  },
+  "cross-version": {
+    "title": "Cross-version packages",
+    "prefixes": [
+      "hl7.fhir.uv.xver",
+      "hl7.fhir.xver"
+    ],
+    "priority": "P1"
+  },
+  "piqi": {
+    "title": "PIQI",
+    "prefixes": [
+      "hl7.xprod.uv.piqi"
+    ],
+    "priority": "P1"
+  }
+}

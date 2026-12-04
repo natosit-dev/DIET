@@ -1,51 +1,10 @@
-# Local secrets and test credentials — never commit
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-*.jks
-*.keystore
-*.crt
-*.csr
-secrets/
-certs/
-pki/private/
-
-# Reproducible test artifacts / runtime state
-evidence/runs/
-tmp/
-.local/
-state/
-*.pin
-*.sqlite
-*.sqlite3
-*.db
-*.db-wal
-*.db-shm
-
-# Environment and build outputs
-bin/
-dist/
-coverage/
-*.log
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
-.DS_Store
-.idea/
-.vscode/
-
-# Generated archives and local environment
-*.zip
-*.tar
-*.tar.gz
-*.tgz
-*.7z
-*.gz
 .venv/
-node_modules/
-
-# Explicitly reviewed synthetic test public key (not private material)
-!evidence/example/issuer.pem
+build/
+dist/
+*.spec
+*.sqlite*
+Alexandria-Library/

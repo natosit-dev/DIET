@@ -1,7 +1,0 @@
-{
-  "schema": "diet-policy-v1",
-  "recipient_id": "recipient-B",
-  "allow": [
-    "sender-A"
-  ]
-}

@@ -1,6 +1,6 @@
 # DIET v0.2 — Persistent Exchange Lab
 
-Version: 0.1 | Date: 2026-12-05 | Status: proposed for owner review
+Version: 0.2 | Date: 2026-12-05 | Status: initial plan merged in PR #1; JSON scenario-library decision added for review
 Baseline: public main at `b425f3b7d7345474eb56375f7c52caec8b281828` (v0.1.0 ref resolved to the same commit at setup).
 
 ## Purpose
@@ -52,7 +52,7 @@ Use existing serve/freeze/send/export commands. Compose stop/start and restart m
 Gate: multiple distinct authenticated transactions execute without restarting or reprovisioning; stop/start preserves state and exact replay semantics.
 
 ### P4 — CRD variations
-Use existing projected synthetic request as baseline. Accept JSON files with unique transaction identifiers, preserve exact request and frozen descriptor bytes, and retain outputs even on failure. Thin CLI wrapper around existing commands; exact replay must reuse the original descriptor and body, not re-freeze. New transactions use fresh IDs. Include synthetic patient, coverage, practitioner, encounter and prefetch variations; no real-provider impersonation. Separate peer/transport rejection, authenticated recorded result, backend HTTP response and clinical correctness. Set clinical assertions only where an expected outcome is justified by the fixture/backend; otherwise record observations.
+Use the existing projected synthetic request as the baseline. The scenario library is version-controlled JSON data, not executable scenario scripts or hard-coded Python branches. Keep a reusable scenario manifest and individual raw CDS Hooks request fixtures under config/scenarios/crd/. Each manifest entry identifies a stable scenario ID, description, relative request-file path and optional evidence-backed expectations; keep execution settings and results outside the scenario definition. The request fixture is a standalone JSON request body, not an envelope containing test metadata. Use a generic runner that accepts any supported request file and creates unique transaction identifiers per new execution. Preserve exact submitted request and frozen descriptor bytes, and retain outputs even on failure. If runtime fields are materialized, retain both source fixture identity and exact materialized bytes. Do not silently modify requests during replay. Thin CLI wrapper around existing commands; exact replay must reuse the original descriptor and body, not re-freeze. New transactions use fresh IDs. Include synthetic patient, coverage, practitioner, encounter and prefetch variations; no real-provider impersonation. Separate peer/transport rejection, authenticated recorded result, backend HTTP response and clinical correctness. Set clinical assertions only where an expected outcome is justified by the fixture/backend; otherwise record observations.
 
 Gate: operator can initiate and inspect multiple different supported request bodies without changing or rebuilding DIET.
 
@@ -96,7 +96,7 @@ docker compose stop
 docker compose start
 ```
 
-Proposed additions: root compose.yaml or explicitly selected deploy/lab/compose.yaml, narrow .dockerignore/build context, config/lab.example.json, config/scenarios/crd/, scripts/lab-{init,renew,send}.sh, tests/lab/, docs/LAB-{ARCHITECTURE,RUNBOOK}.md. Runtime state under ignored state/labs/ and evidence/labs/. Paths and CLI details are provisional; choose the simplest standard arrangement after reviewing actual dependencies. Do not scaffold unused frameworks.
+Proposed additions: root compose.yaml or explicitly selected deploy/lab/compose.yaml, narrow .dockerignore/build context, config/lab.example.json, config/scenarios/crd/ (JSON manifest and JSON request fixtures), scripts/lab-{init,renew,send}.sh, tests/lab/, docs/LAB-{ARCHITECTURE,RUNBOOK}.md. Runtime state under ignored state/labs/ and evidence/labs/. Paths and CLI details are provisional; choose the simplest standard arrangement after reviewing actual dependencies. Do not scaffold unused frameworks.
 
 ## Deferred
 
@@ -104,6 +104,6 @@ Medilacra Workbench integration after standalone operation; NPD/NDH discovery an
 
 ## Development and review
 
-Public repository is the active development home. Preserve original archive and v0.1 ref, evidence and claims. Work from feature/persistent-lab, use small reviewable commits and PRs, track decisions and work in public project documentation without importing unrelated private history. Owner controls scope and merge/release; implementation and independent review remain separate. No agent may weaken an invariant to obtain a passing test. First implementation task: P1 dependency and deployment investigation, with actual evidence and a minimal proposed Compose configuration. Stop at gate failure and document it rather than changing clinical or trust semantics.
+Public repository is the active development home. Preserve original archive and v0.1 ref, evidence and claims. Start subsequent task branches from updated main after each merge; use small reviewable commits and PRs, track decisions and work in public project documentation without importing unrelated private history. Owner controls scope and merge/release; implementation and independent review remain separate. No agent may weaken an invariant to obtain a passing test. First implementation task: P1 dependency and deployment investigation, with actual evidence and a minimal proposed Compose configuration. Stop at gate failure and document it rather than changing clinical or trust semantics.
 
 Unresolved: minimum payer runtime dependencies; baseline fixture extraction without browser runtime; service/health check design; lab certificate lifetimes; scheduled renewal operational tradeoff. None of the persistent-lab behavior is established by this planning document.

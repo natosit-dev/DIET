@@ -1,0 +1,34 @@
+# LAB-P1: standalone synthetic reference payer. No DIET peer or v0.1 services.
+name: diet-lab-p1
+services:
+  br-payer:
+    # Same immutable selection as config/reference-stack.json (checked by tests).
+    image: hlseven/davinci-br-payer@sha256:6074aebc39929a00cf93c1efa28c227eb46aab2418afa208eb293133cb150d8c
+    env_file:
+      - ../../.local/lab-p1/payer.env
+    environment:
+      SERVER_TOMCAT_ACCESSLOG_ENABLED: "true"
+      SERVER_TOMCAT_ACCESSLOG_DIRECTORY: "/tmp/diet-access"
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: "access"
+      SERVER_TOMCAT_ACCESSLOG_SUFFIX: ".log"
+      SERVER_TOMCAT_ACCESSLOG_ROTATE: "false"
+      SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
+      SERVER_TOMCAT_ACCESSLOG_PATTERN: "%a %m %U %s %b"
+    ports:
+      - "127.0.0.1:${DIET_LAB_PAYER_PORT:-18081}:8081"
+    volumes:
+      - type: bind
+        source: ../../.local/lab-p1/ig-packages
+        target: /opt/ig-packages
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      backend:
+        aliases:
+          - "${DIET_LAB_PAYER_HOST:-br-payer}"
+    # Explicit attended lab lifecycle; no automatic restart hiding crashes.
+    restart: "no"
+networks:
+  backend:
+    driver: bridge

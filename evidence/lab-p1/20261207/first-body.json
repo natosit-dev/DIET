@@ -1,0 +1,119 @@
+{
+  "cards": [
+    {
+      "extension": {
+        "davinci-crd.associated-resource": [
+          "Encounter/lab-encounter-baseline"
+        ]
+      },
+      "uuid": "69bbbbaf-2030-4b63-b5e7-b186e8f53f20",
+      "summary": "Care management program available for Diabetes, COPD",
+      "detail": "Patient has qualifying chronic conditions (Diabetes, COPD) for care management enrollment. Care management programs provide care coordination, regular health monitoring, medication management support, and resources to help manage chronic conditions effectively. Contact the payer care management team for enrollment information and available services.",
+      "indicator": "info",
+      "source": {
+        "label": "Synthetic Medicare test payer",
+        "url": "http://example.org/fhir/PlanDefinition/CareManagementEnrollment",
+        "topic": {
+          "code": "clinical-reminder",
+          "system": "http://terminology.hl7.org/CodeSystem/cdshooks-card-type"
+        }
+      },
+      "links": [
+        {
+          "label": "Care Management Program Information",
+          "url": "https://example.org/payer/care-management-programs",
+          "type": "absolute"
+        }
+      ]
+    },
+    {
+      "extension": {
+        "davinci-crd.associated-resource": [
+          "Encounter/lab-encounter-baseline"
+        ]
+      },
+      "uuid": "5e88b9a0-d663-4f3b-982b-e3b110a5c6c9",
+      "summary": "Outpatient encounter eligibility verified",
+      "detail": "Encounter type: 185349003. Outpatient visit verified against active coverage.",
+      "indicator": "info",
+      "source": {
+        "label": "Synthetic Medicare test payer",
+        "url": "http://example.org/fhir/PlanDefinition/InsuranceEligibilityCheck",
+        "topic": {
+          "code": "insurance",
+          "system": "http://terminology.hl7.org/CodeSystem/cdshooks-card-type"
+        }
+      }
+    }
+  ],
+  "systemActions": [
+    {
+      "type": "update",
+      "description": "Add coverage information to Encounter",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "lab-encounter-baseline",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information",
+            "extension": [
+              {
+                "url": "coverage",
+                "valueReference": {
+                  "reference": "Coverage/cov013"
+                }
+              },
+              {
+                "url": "covered",
+                "valueCode": "covered"
+              },
+              {
+                "url": "billingCode",
+                "valueCoding": {
+                  "system": "http://snomed.info/sct",
+                  "code": "185349003"
+                }
+              },
+              {
+                "url": "date",
+                "valueDate": "2026-12-07"
+              },
+              {
+                "url": "coverage-assertion-id",
+                "valueString": "care-mgmt-2026-12-07-cov013"
+              }
+            ]
+          }
+        ],
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185349003"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pat013"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/pra1234"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-01-27T14:00:00Z"
+        }
+      }
+    }
+  ]
+}

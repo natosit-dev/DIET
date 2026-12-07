@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "Public, disclosure-reviewed LAB-P1-R2 evidence selection. SHA-256 commitments establish consistency, not independent custody or clinical correctness.",
+  "tested_revision": "f2b885968c868a28803816c46357fa9cc29a5914",
+  "original_archive": {
+    "name": "lab-p1-20261207T175818Z-2386080.zip",
+    "bytes": 343981,
+    "sha256": "d3477f3022e3ff28f67688636a5ef22b4912b45df79ee0de891f1eb0cec9f8d2",
+    "member_prefix": "lab-p1-20261207T175818Z-2386080/",
+    "publication": "Private owner attachment; not committed"
+  },
+  "artifacts": {
+    "qualification-summary.json": {
+      "sha256": "305e8d97fa511f378ee528b12fb4d99e442ee9885710b45fe2ef088b8cbae836",
+      "bytes": 10262,
+      "kind": "Derived summary; fields projected from source revision, effective configuration, Docker/Compose/Java, IG provenance, lifecycle inspect, HTTP bodies/observations, access logs and application log; owner-reported fields explicitly marked"
+    },
+    "http-observations.json": {
+      "sha256": "f6be8d0e7943ec9ff8f64ec3b4cd1f015195bf408182948c4c49c74675cb3fad",
+      "bytes": 3813,
+      "kind": "Exact archive member bytes; all ten HTTP artifact hashes independently recomputed"
+    },
+    "first-body.json": {
+      "sha256": "65ab429cdbaf5e3669dda209dd5b70010626dbebb8fd4c400702f20643ecddfd",
+      "bytes": 3712,
+      "kind": "Exact archive member bytes; synthetic CDS response"
+    }
+  },
+  "first_request": {
+    "source_member": "first-request.json",
+    "repository_path": "config/scenarios/crd/baseline.json",
+    "git_blob_sha": "8cb39be254e33142fdecf40bb2a85b099727b0e8",
+    "sha256": "7c8c37de6f7bfd94e8c41a1b801c4d36400dc80a98a449e8b0f7087bd5ddc7a5",
+    "bytes": 9558,
+    "publication": "Existing fixture at tested revision; no duplicate"
+  },
+  "private_source_commitments": {
+    "payer-logs.stdout": "e084e0554c2f945978d0d673bc5e75ba37b8fec2cbb85db2a0b6883ab69d20de",
+    "commands.jsonl": "0efc242144514bd99bb460fb144d42735dcf31a1eab8ab3137d08a12ff9d0257",
+    "effective-compose.stdout": "ca5b2e65192124d4c60e22ac1262e8ce42b47f8684e74956077bc8361a0fad72",
+    "pre-stop-access.txt": "4a24f7752524065d909845ed580c5306f74e3678a70f1ef3cf4c9a14e8d28d41",
+    "final-access.txt": "50e3522f0d6a31503b203f25e7fece36e222475faa931904856fc1e26eeac0fe",
+    "ig-package-provenance.json": "8222369f49d04218ea5399868485b667d387892edcfc60b65cf9044cbcdb58bc",
+    "image-identity.stdout": "84f7cf05417c0469f45d8086ac6799c9ec1fa13bba9c9df436e6835d0709d733",
+    "exit-status.json": "6d0abe77b759a34743dbf5942a7de77e3d68cb4f534e78b3b9ea69591c4a7f50",
+    "initial-inspect.stdout": "7014ef1d2a07e13336facabe89bd93ac432852391298545eca12b2d06bf74d50",
+    "before-requests-inspect.stdout": "7014ef1d2a07e13336facabe89bd93ac432852391298545eca12b2d06bf74d50",
+    "after-requests-inspect.stdout": "7014ef1d2a07e13336facabe89bd93ac432852391298545eca12b2d06bf74d50",
+    "stopped-inspect.stdout": "df08ae653800e4bb7b2c1bdbc9dbc940903f7479ba6b2de3b0e5aa36e87c8dde",
+    "restarted-inspect.stdout": "c076e87e31f9646881b25e5f2e6dc76eb368f759c0e509a1461d5e5a220488e7",
+    "final-inspect.stdout": "c076e87e31f9646881b25e5f2e6dc76eb368f759c0e509a1461d5e5a220488e7"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "scope": "Owner-executed synthetic direct payer HTTP; artifact review, not independent Docker rerun or clinical validation.",
+  "tested_revision": "f2b885968c868a28803816c46357fa9cc29a5914",
+  "starting_revision": "67a34dd3711310b5cc3dbebe4311c3a22a0057f8",
+  "working_tree_clean": true,
+  "environment": {
+    "owner_reported_host": "Windows/WSL2",
+    "owner_reported_python": "3.13.18",
+    "owner_reported_offline_tests_passed": 6,
+    "docker_desktop": "4.94.0 (241994)",
+    "docker_engine": "29.8.2",
+    "compose": "v5.5.1",
+    "architecture": "linux/amd64",
+    "java": "Temurin 21.0.11+10-LTS",
+    "hapi": "8.8.0",
+    "fhir": "4.0.1"
+  },
+  "image": {
+    "id": "sha256:6074aebc39929a00cf93c1efa28c227eb46aab2418afa208eb293133cb150d8c",
+    "repo_digests": [
+      "hlseven/davinci-br-payer@sha256:6074aebc39929a00cf93c1efa28c227eb46aab2418afa208eb293133cb150d8c"
+    ],
+    "os": "linux",
+    "architecture": "amd64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-07-15T13:10:03Z",
+      "org.opencontainers.image.revision": "09d794e202717b4f6c86823626d05eb8667f4010",
+      "org.opencontainers.image.source": "https://github.com/HL7-DaVinci/br-payer.git",
+      "org.opencontainers.image.url": "https://github.com/HL7-DaVinci/br-payer"
+    }
+  },
+  "topology": {
+    "project": "diet-lab-p1-check",
+    "services": [
+      "br-payer"
+    ],
+    "bridge": "diet-lab-p1-check_backend",
+    "diagnostic_port": "127.0.0.1:18081->8081/tcp",
+    "ig_mount_target": "/opt/ig-packages",
+    "ig_mount_read_only": true,
+    "spring": {
+      "hapi": {
+        "fhir": {
+          "implementationguides": {
+            "hl7fhirusdavincicrd": {
+              "packageUrl": "file:/opt/ig-packages/hl7.fhir.us.davinci-crd-2.2.1.tgz"
+            },
+            "hl7fhirusdavincidtr": {
+              "packageUrl": "file:/opt/ig-packages/hl7.fhir.us.davinci-dtr-2.2.0.tgz"
+            },
+            "hl7fhirusdavincipas": {
+              "packageUrl": "file:/opt/ig-packages/hl7.fhir.us.davinci-pas-2.2.1.tgz"
+            },
+            "hl7fhirusdavincicdex": {
+              "packageUrl": "file:/opt/ig-packages/hl7.fhir.us.davinci-cdex-2.1.0.tgz"
+            }
+          },
+          "server_address": "http://br-payer:8081/fhir"
+        }
+      }
+    },
+    "access_log_enabled": true,
+    "restart_policy": "no"
+  },
+  "ig_provenance": [
+    {
+      "name": "hl7.fhir.us.davinci-crd",
+      "version": "2.2.1",
+      "bytes": 628098,
+      "sha256": "9ce47b6a53f7c138a5c5952ddea2fbdaf282c346aae1d3a3947664e3e5e16525",
+      "resolved_url": "https://hl7.org/fhir/us/davinci-crd/2.2.1/package.tgz"
+    },
+    {
+      "name": "hl7.fhir.us.davinci-dtr",
+      "version": "2.2.0",
+      "bytes": 433156,
+      "sha256": "027894027a86e3a250252ac61476f82ca509a2ed04dbd4bad0816d2e24f204ea",
+      "resolved_url": "https://hl7.org/fhir/us/davinci-dtr/2.2.0/package.tgz"
+    },
+    {
+      "name": "hl7.fhir.us.davinci-pas",
+      "version": "2.2.1",
+      "bytes": 814825,
+      "sha256": "da2aac8e480ce66fe27812af18e3c9bc190b08a33d5d7e1c850caf9097fb210e",
+      "resolved_url": "https://hl7.org/fhir/us/davinci-pas/2.2.1/package.tgz"
+    },
+    {
+      "name": "hl7.fhir.us.davinci-cdex",
+      "version": "2.1.0",
+      "bytes": 584271,
+      "sha256": "7c950274d8128934868254e1a620dd44d63d9f62bed36edaa70018b70cd1102d",
+      "resolved_url": "https://hl7.org/fhir/us/davinci-cdex/STU2.1/package.tgz"
+    }
+  ],
+  "ig_package_verification_exit": 0,
+  "readiness": {
+    "startup": {
+      "failed_probes": 12,
+      "ready_attempt": 13,
+      "application_start_seconds": 35.607
+    },
+    "restart": {
+      "failed_probes": 13,
+      "ready_attempt": 14,
+      "application_start_seconds": 35.91
+    },
+    "failed_probe_curl_exit": 56,
+    "failed_probe_http_status": "000",
+    "successful_metadata_resource_type": "CapabilityStatement",
+    "successful_discovery_service_id": "encounter-start-crd",
+    "successful_discovery_hook": "encounter-start",
+    "successful_metadata_http_status": 200,
+    "successful_discovery_http_status": 200,
+    "discovery_services_count": 6
+  },
+  "container_id": "1759fde8c98b1bf1b73f862eb0a8ccce744a8694ba65ddbc98fbab1e3b1d08b5",
+  "lifecycle": [
+    {
+      "phase": "initial",
+      "running": true,
+      "pid": 2326,
+      "started_at": "2026-12-07T17:58:54.14726086Z",
+      "exit_code": 0,
+      "restart_count": 0
+    },
+    {
+      "phase": "before-requests",
+      "running": true,
+      "pid": 2326,
+      "started_at": "2026-12-07T17:58:54.14726086Z",
+      "exit_code": 0,
+      "restart_count": 0
+    },
+    {
+      "phase": "after-requests",
+      "running": true,
+      "pid": 2326,
+      "started_at": "2026-12-07T17:58:54.14726086Z",
+      "exit_code": 0,
+      "restart_count": 0
+    },
+    {
+      "phase": "stopped",
+      "running": false,
+      "pid": 0,
+      "started_at": "2026-12-07T17:58:54.14726086Z",
+      "exit_code": 143,
+      "restart_count": 0
+    },
+    {
+      "phase": "restarted",
+      "running": true,
+      "pid": 2608,
+      "started_at": "2026-12-07T17:59:36.310485524Z",
+      "exit_code": 0,
+      "restart_count": 0
+    },
+    {
+      "phase": "final",
+      "running": true,
+      "pid": 2608,
+      "started_at": "2026-12-07T17:59:36.310485524Z",
+      "exit_code": 0,
+      "restart_count": 0
+    }
+  ],
+  "requests": [
+    {
+      "phase": "first",
+      "hookInstance": "00000000-0000-4000-8000-000000000001",
+      "request_bytes": 9558,
+      "response_bytes": 3712,
+      "http_status": 200,
+      "cards": 2,
+      "systemActions": 1
+    },
+    {
+      "phase": "second",
+      "hookInstance": "319effef-144c-4aa3-a8e2-4fd32dca36f8",
+      "request_bytes": 9558,
+      "response_bytes": 3712,
+      "http_status": 200,
+      "cards": 2,
+      "systemActions": 1
+    },
+    {
+      "phase": "after-restart",
+      "hookInstance": "64d855c0-6a26-423f-bec2-fa77e607a652",
+      "request_bytes": 9558,
+      "response_bytes": 3712,
+      "http_status": 200,
+      "cards": 2,
+      "systemActions": 1
+    }
+  ],
+  "comparison": {
+    "request_json_equal_except_hookInstance": true,
+    "response_json_equal_except_card_uuids": true,
+    "first_request_git_blob": "8cb39be254e33142fdecf40bb2a85b099727b0e8",
+    "selected_reference_git_blob": "e3198337439abbd4cd595f55365f1b014a6c055d",
+    "http_artifact_sha256_matches": 10
+  },
+  "observed_card_summaries": [
+    "Care management program available for Diabetes, COPD",
+    "Outpatient encounter eligibility verified"
+  ],
+  "access_logs_without_client_ip": {
+    "pre-stop-access.txt": [
+      {
+        "method": "GET",
+        "path": "/fhir/metadata",
+        "status": 200,
+        "bytes": 2156920
+      },
+      {
+        "method": "GET",
+        "path": "/cds-services",
+        "status": 200,
+        "bytes": 9295
+      },
+      {
+        "method": "POST",
+        "path": "/cds-services/encounter-start-crd",
+        "status": 200,
+        "bytes": 3712
+      },
+      {
+        "method": "POST",
+        "path": "/cds-services/encounter-start-crd",
+        "status": 200,
+        "bytes": 3712
+      }
+    ],
+    "final-access.txt": [
+      {
+        "method": "GET",
+        "path": "/fhir/metadata",
+        "status": 200,
+        "bytes": 2156920
+      },
+      {
+        "method": "GET",
+        "path": "/cds-services",
+        "status": 200,
+        "bytes": 9295
+      },
+      {
+        "method": "POST",
+        "path": "/cds-services/encounter-start-crd",
+        "status": 200,
+        "bytes": 3712
+      },
+      {
+        "method": "POST",
+        "path": "/cds-services/encounter-start-crd",
+        "status": 200,
+        "bytes": 3712
+      },
+      {
+        "method": "GET",
+        "path": "/fhir/metadata",
+        "status": 200,
+        "bytes": 2156920
+      },
+      {
+        "method": "GET",
+        "path": "/cds-services",
+        "status": 200,
+        "bytes": 9295
+      },
+      {
+        "method": "POST",
+        "path": "/cds-services/encounter-start-crd",
+        "status": 200,
+        "bytes": 3712
+      }
+    ]
+  },
+  "warnings_per_startup": {
+    "ig_validation_and_upload_failure_ids": [
+      "ValueSet/coverageDetail",
+      "StructureDefinition/CRDAppointmentBookContext",
+      "StructureDefinition/CRDOrderDispatchContext",
+      "StructureDefinition/CRDOrderSelectContext",
+      "StructureDefinition/CRDOrderSignContext",
+      "CodeSystem/PASTempCodes",
+      "ValueSet/MetricDataSource",
+      "StructureDefinition/PASMetricData"
+    ],
+    "validation_failures": 8,
+    "upload_failures": 8,
+    "ig_validation_message": "Resource status not accepted value.",
+    "seed_failure": "Failed to load resource after 3 passes: CommunicationRequest-example.json",
+    "lenient_parser": {
+      "Unknown element 'organization ' found while parsing": 1,
+      "Unknown element 'intent' found while parsing": 2,
+      "Found incorrect type for element interpretation - Expected ARRAY and found OBJECT": 1
+    },
+    "additional_warnings_present": true
+  },
+  "observed_database": "jdbc:h2:mem:test_mem",
+  "command_exits": {
+    "total": 62,
+    "zero": 37,
+    "nonzero_56_readiness_probes": 25,
+    "lifecycle_and_collection": {
+      "pull": 0,
+      "up": 0,
+      "pre-stop-access": 0,
+      "stop": 0,
+      "start": 0,
+      "payer-logs": 0,
+      "final-access": 0
+    }
+  },
+  "exit_status": {
+    "qualification_exit": 0,
+    "collection_exit": 0,
+    "scope": "direct synthetic payer HTTP only; no clinical correctness or DIET trust claim"
+  },
+  "limitations": [
+    "No down command recorded; final inspection shows payer running.",
+    "Metadata and discovery access-log byte counts differ from saved HTTP body lengths; no cause established; POST sizes agree.",
+    "Python version and six offline test passes are owner-reported, not captured in archive.",
+    "Package archives and transitive packages not included for independent rehash; recorded pins match selected reference and verification exit 0.",
+    "No host-wide service inventory, network trace, egress isolation or fresh-host comparison; absence of additional services demonstrated only for this Compose deployment and scenario.",
+    "No complete IG installation, clinical conformance, authenticated DIET exchange or durable payer database state established."
+  ]
+}

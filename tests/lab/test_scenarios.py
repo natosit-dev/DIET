@@ -2,6 +2,7 @@
 import json
 import pathlib
 import re
+import tempfile
 import unittest
 import uuid
 
@@ -11,17 +12,92 @@ SCENARIOS = ROOT / "config/scenarios/crd"
 
 class LabScenarioTests(unittest.TestCase):
     def setUp(self):
-        self.manifest = json.loads((SCENARIOS / "manifest.json").read_bytes())
         self.body = json.loads((SCENARIOS / "baseline.json").read_bytes())
 
-    def test_manifest_references_standalone_request(self):
-        self.assertEqual(self.manifest["schema_version"], 1)
-        entries = self.manifest["scenarios"]
-        self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0]["id"], "baseline")
-        self.assertEqual(entries[0]["request_file"], "baseline.json")
-        self.assertTrue(entries[0]["description"])
-        self.assertNotIn("expectations", entries[0])
+    def validate_library(self, directory):
+        """Validate manifest and JSON references, not clinical request semantics."""
+        directory = directory.resolve()
+        manifest = json.loads((directory / "manifest.json").read_bytes())
+        self.assertIsInstance(manifest, dict)
+        self.assertIs(type(manifest.get("schema_version")), int)
+        self.assertEqual(manifest["schema_version"], 1)
+        entries = manifest.get("scenarios")
+        self.assertIsInstance(entries, list)
+        by_id = {}
+        for entry in entries:
+            self.assertIsInstance(entry, dict)
+            for field in ("id", "description", "request_file"):
+                value = entry.get(field)
+                self.assertIsInstance(value, str, field)
+                self.assertTrue(value.strip(), field)
+            scenario_id = entry["id"]
+            self.assertNotIn(scenario_id, by_id, "duplicate scenario identifier")
+            relative = pathlib.Path(entry["request_file"])
+            self.assertFalse(relative.is_absolute(), scenario_id)
+            self.assertEqual(relative.suffix, ".json", scenario_id)
+            request = (directory / relative).resolve()
+            self.assertTrue(request.is_relative_to(directory), scenario_id)
+            self.assertNotEqual(request, directory / "manifest.json", scenario_id)
+            self.assertTrue(request.is_file(), scenario_id)
+            # Any parseable JSON body is allowed here, including intentionally
+            # invalid CDS Hooks requests for future negative scenarios.
+            json.loads(request.read_bytes())
+            by_id[scenario_id] = entry
+        self.assertIn("baseline", by_id)
+        # The existing qualification harness reads this stable baseline path.
+        self.assertEqual((directory / by_id["baseline"]["request_file"]).resolve(),
+                         directory / "baseline.json")
+        return by_id
+
+    def test_manifest_references_standalone_requests(self):
+        self.validate_library(SCENARIOS)
+
+    def test_library_accepts_additional_negative_scenario(self):
+        # Temporary data only; do not expand the committed clinical library.
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            (directory / "baseline.json").write_text("{}", encoding="utf-8")
+            (directory / "negative.json").write_text("[]", encoding="utf-8")
+            entries = [
+                {"id": "negative", "description": "Deliberately invalid hook",
+                 "request_file": "negative.json"},
+                {"id": "baseline", "description": "Baseline",
+                 "request_file": "baseline.json"},
+            ]
+            (directory / "manifest.json").write_text(
+                json.dumps({"schema_version": 1, "scenarios": entries}), encoding="utf-8")
+            self.assertEqual(set(self.validate_library(directory)), {"baseline", "negative"})
+
+    def test_library_rejects_invalid_manifest_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            (directory / "baseline.json").write_text("{}", encoding="utf-8")
+            (directory / "broken.json").write_text("{", encoding="utf-8")
+            baseline = {"id": "baseline", "description": "Baseline",
+                        "request_file": "baseline.json"}
+            manifest_path = directory / "manifest.json"
+            invalid = {
+                "missing baseline": [],
+                "duplicate id": [baseline, baseline],
+                "blank description": [dict(baseline, description=" ")],
+                "missing field": [{"id": "baseline", "request_file": "baseline.json"}],
+                "invalid id": [dict(baseline, id=1)],
+                "missing fixture": [baseline, dict(baseline, id="missing", request_file="missing.json")],
+                "manifest as fixture": [baseline, dict(baseline, id="manifest", request_file="manifest.json")],
+                "path outside library": [baseline, dict(baseline, id="outside", request_file="../outside.json")],
+                "absolute path": [baseline, dict(baseline, id="absolute", request_file=str(directory / "baseline.json"))],
+            }
+            for name, entries in invalid.items():
+                with self.subTest(name=name):
+                    manifest_path.write_text(json.dumps({"schema_version": 1, "scenarios": entries}),
+                                             encoding="utf-8")
+                    with self.assertRaises(AssertionError):
+                        self.validate_library(directory)
+            manifest_path.write_text(json.dumps({"schema_version": 1, "scenarios": [
+                baseline, dict(baseline, id="broken", request_file="broken.json")]}),
+                encoding="utf-8")
+            with self.assertRaises(json.JSONDecodeError):
+                self.validate_library(directory)
 
     def test_request_is_prefetch_only(self):
         b = self.body

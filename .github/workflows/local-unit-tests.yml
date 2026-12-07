@@ -31,6 +31,8 @@ jobs:
         run: python -W error::ResourceWarning -m unittest discover -s tests/operator -v
       - name: Reference dependency selection tests (offline)
         run: python -W error::ResourceWarning -m unittest discover -s tests/clinical -p test_package_pins.py -v
+      - name: Persistent lab scenario tests (offline)
+        run: python -W error::ResourceWarning -m unittest discover -s tests/lab -v
   verifier:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

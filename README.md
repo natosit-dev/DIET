@@ -10,6 +10,7 @@ The scope is one synthetic projected CRD encounter-start operation, separate par
 
 ## Start here
 
+- [Persistent lab backend candidate (LAB-P1)](docs/LAB-P1.md): standalone payer investigation, setup and pending qualification.
 - [Architecture](docs/ARCHITECTURE.md): boundaries and responsibilities.
 - [Runbook](docs/RUNBOOK.md): regression, clinical and optional UI execution.
 - [Validation](docs/VALIDATION.md): historical observations, claim-to-evidence matrix and release gates.

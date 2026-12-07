@@ -6,6 +6,10 @@ Use a fresh Linux or WSL2 checkout and do not run CLI, UI or other worktree clin
 
 Follow the five suites in the [README](../README.md). Python 3.12/3.13, OpenSSL and the selected Python dependencies are needed; the ledger and operator tests use the standard library. CI defines the exact regression and diagnostic commands.
 
+## Persistent lab backend (LAB-P1)
+
+For the separate, synthetic standalone payer candidate, see [LAB-P1](LAB-P1.md) for minimal Compose operation, package preparation, scenario provenance and the independent qualification procedure. This does not run or replace the v0.1 clinical experiment.
+
 ## Clinical experiment
 
 Prerequisites: Linux Docker daemon and Compose supporting the override/reset tags, Git, Python 3, jq, curl, Bun at the version in config/reference-stack.json, Chromium system libraries, access to public upstream and image registries. Bootstrap checks the selected upstream source and IG hashes. It may install browser OS prerequisites; use --skip-os-deps only when those prerequisites are already installed.
